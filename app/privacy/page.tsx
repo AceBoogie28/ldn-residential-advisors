@@ -45,7 +45,7 @@ export default function PrivacyPage() {
 
       <div className="mx-auto max-w-3xl px-6 py-16">
         <h1 className="font-sans text-3xl font-medium tracking-tight text-white sm:text-4xl">Privacy Notice</h1>
-        <p className="mt-3 font-sans text-sm text-white/60">Last updated 19 November 2026</p>
+        <p className="mt-3 font-sans text-sm text-white/60">Last updated 1 December 2026</p>
 
         <Section title="Who we are">
           <p>
@@ -123,10 +123,11 @@ export default function PrivacyPage() {
                 our inbox.
               </>,
               <>
-                <strong className="font-medium text-white">Google,</strong> which provides our email system.
+                <strong className="font-medium text-white">Google,</strong> which provides our email and the
+                spreadsheet where we keep a record of enquiries (Google Workspace).
               </>,
               <>
-                <strong className="font-medium text-white">Our website hosting provider.</strong>
+                <strong className="font-medium text-white">Netlify,</strong> which hosts this website.
               </>,
               <>
                 <strong className="font-medium text-white">Solicitors, surveyors and mortgage brokers,</strong> only when
@@ -143,7 +144,7 @@ export default function PrivacyPage() {
 
         <Section title="Transfers outside the UK">
           <p>
-            Some of these providers, including Resend and Google, process data outside the UK, including in the United
+            Some of these providers, including Resend, Google and Netlify, process data outside the UK, including in the United
             States. When that happens we rely on the safeguards UK law allows, such as the UK&ndash;US data bridge or
             standard contractual clauses.
           </p>
