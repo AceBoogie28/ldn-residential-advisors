@@ -27,6 +27,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Name, a valid email, and a message are required" }, { status: 400 })
   }
 
+  // Record the lead in the Leads Google Sheet (LRA Drive > CRM) before emailing, so it is
+  // kept even if the email fails. LEADS_WEBHOOK_URL is the sheet's Apps Script web app URL,
+  // including its ?token=. Logging must never block the enquiry, so failures are only logged.
+  await recordLead({ name, email, origin, message })
+
   const resendApiKey = process.env.RESEND_API_KEY
 
   // Enquiries are emailed directly via Resend. If the key isn't configured,
@@ -76,4 +81,26 @@ export async function POST(request: Request) {
   }
 
   return NextResponse.json({ ok: true })
+}
+
+async function recordLead(lead: { name: string; email: string; origin?: string; message: string }) {
+  const webhookUrl = process.env.LEADS_WEBHOOK_URL
+  if (!webhookUrl) {
+    console.warn("LEADS_WEBHOOK_URL is not set — enquiry was not added to the Leads sheet")
+    return
+  }
+  try {
+    const response = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source: "lra-site", form: "lra-enquiry", ...lead }),
+      redirect: "follow",
+      signal: AbortSignal.timeout(8000)
+    })
+    if (!response.ok) {
+      console.error("Leads sheet webhook responded with an error", response.status)
+    }
+  } catch (err) {
+    console.error("Failed to add enquiry to the Leads sheet", err)
+  }
 }
