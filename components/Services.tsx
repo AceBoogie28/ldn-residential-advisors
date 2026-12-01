@@ -7,8 +7,9 @@ const SERVICES = [
       "A curated shortlist against your brief, including off-market and pre-market opportunities across London."
   },
   {
-    title: "Valuation & Negotiation",
-    description: "Independent valuation modelling and hands-on negotiation to secure a fair, defensible price."
+    title: "Price Analysis & Negotiation",
+    description:
+      "Price analysis built on recent sales evidence, and hands-on negotiation to secure a fair, defensible price."
   },
   {
     title: "Market Intelligence Reports",
