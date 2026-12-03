@@ -11,10 +11,7 @@ export function Footer() {
           <Logo variant="wordmark" />
           <div className="text-center text-xs text-white/40 sm:text-right">
             <p>© {new Date().getFullYear()} London Residential Advisors. All rights reserved.</p>
-            <p className="mt-1">
-              London Residential Advisors is a trading style operated by Alexander Carroll, powered by
-              eXp UK.
-            </p>
+            <p className="mt-1">London Residential Advisors Ltd, trading as Alexander Carroll, eXp.</p>
             <p className="mt-1">
               <Link href="/privacy" className="underline underline-offset-4 hover:text-white/70">
                 Privacy Notice
